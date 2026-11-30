@@ -1,9 +1,23 @@
 pipeline {
     agent any
     stages {
-        stage('Hello') {
+        stage('Clone') {
             steps {
-                echo 'hello world'
+                git branch: 'main', url: 'https://github.com/chaymahamidi/sss2026.git'
+            }
+        }
+        stage('Build Backend') {
+            steps {
+                dir('Esercitazione2/SomeBankingApp/backend') {
+                    sh 'docker build -t banking-backend .'
+                }
+            }
+        }
+        stage('Build Frontend') {
+            steps {
+                dir('Esercitazione2/SomeBankingApp/frontend') {
+                    sh 'docker build -t banking-frontend .'
+                }
             }
         }
     }
