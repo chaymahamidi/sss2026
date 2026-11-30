@@ -8,14 +8,14 @@ pipeline {
         }
         stage('Build Backend') {
             steps {
-                dir('Esercitazione2/SomeBankingApp/backend') {
+                dir('Esercitazione2/SomeBankingApp-main/backend') {
                     sh 'docker build -t banking-backend .'
                 }
             }
         }
         stage('Build Frontend') {
             steps {
-                dir('Esercitazione2/SomeBankingApp/frontend') {
+                dir('Esercitazione2/SomeBankingApp-main/frontend') {
                     sh 'docker build -t banking-frontend .'
                 }
             }
