@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Clone') {
             steps {
-                git branch: 'main', url: 'https://github.com/chaymahamidi/sss2026.git'
+                git branch: 'develop', url: 'https://github.com/chaymahamidi/sss2026.git'
             }
         }
         stage('Build Backend') {
